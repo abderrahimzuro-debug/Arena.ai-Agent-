@@ -17,7 +17,20 @@ jobs:
           distribution: temurin
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v6
-      - run: ./gradlew assembleDebug
+      - name: Build debug APK (capture full logs)
+        run: |
+          set +e
+          set -o pipefail
+          ./gradlew assembleDebug --stacktrace 2>&1 | tee gradle-output.log
+          code=${PIPESTATUS[0]}
+          if [ $code -ne 0 ]; then
+            echo "::error::assembleDebug failed (exit $code) - see the error lines below."
+            grep -E "^e:|What went wrong|Caused by|FAILED|Could not|Execution failed|error:" gradle-output.log | tail -40 | while IFS= read -r line; do
+              safe=$(printf '%s' "$line" | tr '\r' ' ' | tr -d '%')
+              echo "::error file=build.yml::$safe"
+            done
+            exit $code
+          fi
       - uses: actions/upload-artifact@v4
         with:
           name: ilham-debug-apk

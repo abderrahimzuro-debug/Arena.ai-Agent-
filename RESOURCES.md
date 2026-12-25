@@ -12,7 +12,7 @@
 - Jetpack Compose BOM 2024.09.00 (أو أحدث متوافق).
 - التنقّل: androidx.navigation:navigation-compose:2.7.7
 - التفضيلات: androidx.datastore:datastore-preferences:1.1.1
-- الأوقات: com.batoulapps.adhan:adhan2:2.0.1  (رخصة MIT)
+- الأوقات: com.batoulapps.adhan:adhan2:0.0.5  (رخصة MIT)
 - (لاحقًا) Media3 للتلاوة، Room لقواعد البيانات.
 
 ## مصادر البيانات الموثوقة (للمهام القادمة — جاهزة للاستخدام)

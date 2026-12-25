@@ -51,8 +51,9 @@ object PrayerTimeCalculator {
     fun calculate(settings: PrayerSettings, date: LocalDate): PrayerDay {
         val zone = settings.zone()
         val components = DateComponents(date.year, date.monthValue, date.dayOfMonth)
-        val parameters = CalculationMethod.MUSLIM_WORLD_LEAGUE.parameters
-        parameters.madhab = if (settings.hanafi) Madhab.HANAFI else Madhab.SHAFI
+        val parameters = CalculationMethod.MUSLIM_WORLD_LEAGUE.parameters.copy(
+            madhab = if (settings.hanafi) Madhab.HANAFI else Madhab.SHAFI,
+        )
         val times = PrayerTimes(Coordinates(settings.latitude, settings.longitude), components, parameters)
         return PrayerDay(
             date = date,
