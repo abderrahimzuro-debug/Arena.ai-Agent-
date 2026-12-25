@@ -41,12 +41,21 @@ import androidx.compose.ui.unit.sp
 import androidx.lifecycle.viewmodel.compose.viewModel
 import androidx.navigation.NavDestination.Companion.hierarchy
 import androidx.navigation.NavGraph.Companion.findStartDestination
+import androidx.navigation.NavType
 import androidx.navigation.compose.NavHost
 import androidx.navigation.compose.composable
+import androidx.navigation.compose.navigation
 import androidx.navigation.compose.currentBackStackEntryAsState
 import androidx.navigation.compose.rememberNavController
+import androidx.navigation.navArgument
 import com.ilham.app.R
 import com.ilham.app.prayer.PrayerViewModel
+import com.ilham.app.quran.MushafViewModel
+import com.ilham.app.ui.mushaf.MushafListScreen
+import com.ilham.app.ui.mushaf.MushafSurahScreen
+
+private const val QURAN_LIST_ROUTE = "quran/list"
+private const val QURAN_SURAH_ROUTE = "quran/surah/{surah}"
 
 private enum class Section(val route: String, @StringRes val title: Int, val icon: ImageVector) {
     PRAYER("prayer", R.string.prayer_title, Icons.Outlined.AccessTime),
@@ -65,6 +74,7 @@ fun IlhamApp() {
     val backStack by navController.currentBackStackEntryAsState()
     val snackbar = remember { SnackbarHostState() }
     val prayerViewModel: PrayerViewModel = viewModel()
+    val mushafViewModel: MushafViewModel = viewModel()
 
     Scaffold(
         topBar = {
@@ -104,7 +114,25 @@ fun IlhamApp() {
             modifier = Modifier.padding(padding),
         ) {
             composable(Section.PRAYER.route) { PrayerScreen(prayerViewModel, snackbar) }
-            Section.entries.filter { it != Section.PRAYER }.forEach { section ->
+            navigation(startDestination = QURAN_LIST_ROUTE, route = Section.QURAN.route) {
+                composable(QURAN_LIST_ROUTE) {
+                    MushafListScreen(mushafViewModel) { surah -> navController.navigate("quran/surah/$surah") }
+                }
+                composable(
+                    QURAN_SURAH_ROUTE,
+                    arguments = listOf(navArgument("surah") { type = NavType.IntType }),
+                ) { entry ->
+                    MushafSurahScreen(
+                        viewModel = mushafViewModel,
+                        surahNumber = entry.arguments?.getInt("surah") ?: 1,
+                        onBack = { navController.popBackStack() },
+                        onOpenSurah = { surah ->
+                            navController.navigate("quran/surah/$surah") { popUpTo(QURAN_LIST_ROUTE) }
+                        },
+                    )
+                }
+            }
+            Section.entries.filter { it != Section.PRAYER && it != Section.QURAN }.forEach { section ->
                 composable(section.route) { PlaceholderScreen(section.title, section.icon) }
             }
         }
