@@ -18,6 +18,12 @@ jobs:
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v6
       - run: ./gradlew assembleDebug
+      - name: Report build diagnostics
+        if: failure()
+        run: |
+          set +e
+          ./gradlew assembleDebug --console=plain > /tmp/ilham-gradle.log 2>&1
+          grep -E 'e: |error:|What went wrong|Execution failed|Could not|SDK|FAILURE|> ' /tmp/ilham-gradle.log | head -30 | while IFS= read -r line; do printf '::error::%s\n' "$line"; done
       - uses: actions/upload-artifact@v4
         with:
           name: ilham-debug-apk
