@@ -24,9 +24,9 @@ jobs:
           ./gradlew assembleDebug --stacktrace 2>&1 | tee gradle-output.log
           code=${PIPESTATUS[0]}
           if [ $code -ne 0 ]; then
-            echo "::error::assembleDebug failed. Last 80 lines of the Gradle output are attached as annotations (see the 'Annotations' section)."
-            tail -80 gradle-output.log | while IFS= read -r line; do
-              safe=$(printf '%s' "$line" | tr '\r' ' ')
+            echo "::error::assembleDebug failed (exit $code) - see the error lines below."
+            grep -E "^e:|What went wrong|Caused by|FAILED|Could not|Execution failed|error:" gradle-output.log | tail -40 | while IFS= read -r line; do
+              safe=$(printf '%s' "$line" | tr '\r' ' ' | tr -d '%')
               echo "::error file=build.yml::$safe"
             done
             exit $code
