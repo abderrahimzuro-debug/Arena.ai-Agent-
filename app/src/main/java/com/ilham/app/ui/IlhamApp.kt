@@ -51,6 +51,10 @@ import androidx.navigation.navArgument
 import com.ilham.app.R
 import com.ilham.app.prayer.PrayerViewModel
 import com.ilham.app.adhkar.AdhkarViewModel
+import com.ilham.app.duas.DuaViewModel
+import com.ilham.app.ui.duas.DuaCategoryScreen
+import com.ilham.app.ui.duas.DuasSegmentScreen
+import com.ilham.app.ui.duas.DuasSegmentsScreen
 import com.ilham.app.quran.MushafViewModel
 import com.ilham.app.ui.adhkar.AdhkarDetailScreen
 import com.ilham.app.ui.adhkar.AdhkarListScreen
@@ -61,6 +65,9 @@ private const val QURAN_LIST_ROUTE = "quran/list"
 private const val QURAN_SURAH_ROUTE = "quran/surah/{surah}"
 private const val ADHKAR_LIST_ROUTE = "adhkar/list"
 private const val ADHKAR_ITEM_ROUTE = "adhkar/item/{id}"
+private const val DUAS_LIST_ROUTE = "duas/list"
+private const val DUAS_SEGMENT_ROUTE = "duas/segment/{segment}"
+private const val DUAS_CATEGORY_ROUTE = "duas/category/{segment}/{category}"
 
 private enum class Section(val route: String, @StringRes val title: Int, val icon: ImageVector) {
     PRAYER("prayer", R.string.prayer_title, Icons.Outlined.AccessTime),
@@ -81,6 +88,7 @@ fun IlhamApp() {
     val prayerViewModel: PrayerViewModel = viewModel()
     val mushafViewModel: MushafViewModel = viewModel()
     val adhkarViewModel: AdhkarViewModel = viewModel()
+    val duaViewModel: DuaViewModel = viewModel()
 
     Scaffold(
         topBar = {
@@ -153,7 +161,40 @@ fun IlhamApp() {
                     )
                 }
             }
-            Section.entries.filter { it != Section.PRAYER && it != Section.QURAN && it != Section.ADHKAR }.forEach { section ->
+            navigation(startDestination = DUAS_LIST_ROUTE, route = Section.DUAS.route) {
+                composable(DUAS_LIST_ROUTE) {
+                    DuasSegmentsScreen(duaViewModel) { segment -> navController.navigate("duas/segment/$segment") }
+                }
+                composable(
+                    DUAS_SEGMENT_ROUTE,
+                    arguments = listOf(navArgument("segment") { type = NavType.IntType }),
+                ) { entry ->
+                    DuasSegmentScreen(
+                        viewModel = duaViewModel,
+                        segmentId = entry.arguments?.getInt("segment") ?: 0,
+                        onBack = { navController.popBackStack() },
+                        onOpenCategory = { category ->
+                            val segment = entry.arguments?.getInt("segment") ?: 0
+                            navController.navigate("duas/category/$segment/$category")
+                        },
+                    )
+                }
+                composable(
+                    DUAS_CATEGORY_ROUTE,
+                    arguments = listOf(
+                        navArgument("segment") { type = NavType.IntType },
+                        navArgument("category") { type = NavType.IntType },
+                    ),
+                ) { entry ->
+                    DuaCategoryScreen(
+                        viewModel = duaViewModel,
+                        segmentId = entry.arguments?.getInt("segment") ?: 0,
+                        categoryId = entry.arguments?.getInt("category") ?: 0,
+                        onBack = { navController.popBackStack() },
+                    )
+                }
+            }
+            Section.entries.filter { it != Section.PRAYER && it != Section.QURAN && it != Section.ADHKAR && it != Section.DUAS }.forEach { section ->
                 composable(section.route) { PlaceholderScreen(section.title, section.icon) }
             }
         }
