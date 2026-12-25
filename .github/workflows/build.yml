@@ -18,13 +18,6 @@ jobs:
           java-version: '17'
       - uses: gradle/actions/setup-gradle@v6
       - run: ./gradlew assembleDebug
-      - name: Report build diagnostics
-        if: failure()
-        run: |
-          set +e
-          ./gradlew assembleDebug --console=plain > /tmp/ilham-gradle.log 2>&1
-          details=$(sed -n '/What went wrong/,$p' /tmp/ilham-gradle.log | head -45 | sed -e 's/%/%25/g' -e ':a;N;$!ba;s/\n/%0A/g')
-          printf '::error::%s\n' "$details"
       - uses: actions/upload-artifact@v4
         with:
           name: ilham-debug-apk
