@@ -119,4 +119,12 @@
     <string name="duas_hide_transliteration">إخفاء النطق والترجمة والفائدة</string>
     <string name="dua_source">المصدر: %1$s</string>
     <string name="duas_attribution">الأدعية: حصن المسلم — الأدعية والاستغفارات عبر sehalhussain/Hadith-Dua-assets (Hisnul Muslim). مرخص open-source.</string>
+    <string name="loading_hadith">جارٍ تحميل الأحاديث…</string>
+    <string name="hadith_load_error">تعذّر تحميل الأحاديث.</string>
+    <string name="hadith_book_15">الكتاب الأول: الأذكار (الباب 15)</string>
+    <string name="hadith_book_16">الكتاب الثاني: الدعوات (الباب 16)</string>
+    <string name="hadith_narrator">الراوي</string>
+    <string name="hadith_chapter">الباب</string>
+    <string name="hadith_reference">المرجع</string>
+    <string name="hadith_attribution">الأحاديث: رياض الصالحين، الكتابان 15 و16، عبر مشروع Sehal Hussain — Hadith-Dua-assets (مفتوح المصدر).</string>
 </resources>

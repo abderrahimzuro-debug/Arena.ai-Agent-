@@ -52,6 +52,9 @@ import com.ilham.app.R
 import com.ilham.app.prayer.PrayerViewModel
 import com.ilham.app.adhkar.AdhkarViewModel
 import com.ilham.app.duas.DuaViewModel
+import com.ilham.app.hadith.HadithViewModel
+import com.ilham.app.ui.hadith.HadithDetailScreen
+import com.ilham.app.ui.hadith.HadithListScreen
 import com.ilham.app.ui.duas.DuaCategoryScreen
 import com.ilham.app.ui.duas.DuasSegmentScreen
 import com.ilham.app.ui.duas.DuasSegmentsScreen
@@ -65,6 +68,8 @@ private const val QURAN_LIST_ROUTE = "quran/list"
 private const val QURAN_SURAH_ROUTE = "quran/surah/{surah}"
 private const val ADHKAR_LIST_ROUTE = "adhkar/list"
 private const val ADHKAR_ITEM_ROUTE = "adhkar/item/{id}"
+private const val HADITH_LIST_ROUTE = "hadith/list"
+private const val HADITH_ITEM_ROUTE = "hadith/item/{sr}"
 private const val DUAS_LIST_ROUTE = "duas/list"
 private const val DUAS_SEGMENT_ROUTE = "duas/segment/{segment}"
 private const val DUAS_CATEGORY_ROUTE = "duas/category/{segment}/{category}"
@@ -89,6 +94,7 @@ fun IlhamApp() {
     val mushafViewModel: MushafViewModel = viewModel()
     val adhkarViewModel: AdhkarViewModel = viewModel()
     val duaViewModel: DuaViewModel = viewModel()
+    val hadithViewModel: HadithViewModel = viewModel()
 
     Scaffold(
         topBar = {
@@ -194,7 +200,22 @@ fun IlhamApp() {
                     )
                 }
             }
-            Section.entries.filter { it != Section.PRAYER && it != Section.QURAN && it != Section.ADHKAR && it != Section.DUAS }.forEach { section ->
+            navigation(startDestination = HADITH_LIST_ROUTE, route = Section.HADITH.route) {
+                composable(HADITH_LIST_ROUTE) {
+                    HadithListScreen(hadithViewModel) { sr -> navController.navigate("hadith/item/$sr") }
+                }
+                composable(
+                    HADITH_ITEM_ROUTE,
+                    arguments = listOf(navArgument("sr") { type = NavType.StringType }),
+                ) { entry ->
+                    HadithDetailScreen(
+                        viewModel = hadithViewModel,
+                        srNo = entry.arguments?.getString("sr").orEmpty(),
+                        onBack = { navController.popBackStack() },
+                    )
+                }
+            }
+            Section.entries.filter { it != Section.PRAYER && it != Section.QURAN && it != Section.ADHKAR && it != Section.DUAS && it != Section.HADITH }.forEach { section ->
                 composable(section.route) { PlaceholderScreen(section.title, section.icon) }
             }
         }
