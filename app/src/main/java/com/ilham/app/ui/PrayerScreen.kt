@@ -125,7 +125,7 @@ fun PrayerScreen(viewModel: PrayerViewModel, snackbar: SnackbarHostState) {
         modifier = Modifier.fillMaxSize().verticalScroll(rememberScrollState()).padding(horizontal = 16.dp, vertical = 8.dp),
         verticalArrangement = Arrangement.spacedBy(14.dp),
     ) {
-        PrayerHeader(settings, today, next, now)
+        PrayerHeader(today, next, now)
         PrayerTimesCard(today, next)
         LocationCard(
             settings = settings,
