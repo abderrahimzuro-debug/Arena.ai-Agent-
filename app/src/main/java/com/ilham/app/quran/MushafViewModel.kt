@@ -8,6 +8,7 @@ import kotlinx.coroutines.flow.MutableStateFlow
 import kotlinx.coroutines.flow.SharingStarted
 import kotlinx.coroutines.flow.StateFlow
 import kotlinx.coroutines.flow.asStateFlow
+import kotlinx.coroutines.flow.distinctUntilChanged
 import kotlinx.coroutines.flow.map
 import kotlinx.coroutines.flow.stateIn
 import kotlinx.coroutines.launch
@@ -25,15 +26,22 @@ class MushafViewModel(application: Application) : AndroidViewModel(application) 
 
     val lastRead: StateFlow<LastRead?> = preferences.lastRead.stateIn(viewModelScope, SharingStarted.Eagerly, null)
 
-    val downloadedCount: StateFlow<Int> = preferences.downloaded
-        .map { it.size }
-        .stateIn(viewModelScope, SharingStarted.Eagerly, 0)
+    private val _downloadedCount = MutableStateFlow(0)
+
+    /** Count of recitation files actually present on disk, refreshed after playback changes. */
+    val downloadedCount: StateFlow<Int> = _downloadedCount.asStateFlow()
 
     val playback: StateFlow<PlaybackState> = audio.state
 
     val reciterName: String = Recitations.DEFAULT.reciterName
 
     init {
+        refreshDownloadedCount()
+        viewModelScope.launch {
+            playback.map { it.status }.distinctUntilChanged().collect { status ->
+                if (status == PlaybackStatus.PLAYING || status == PlaybackStatus.IDLE) refreshDownloadedCount()
+            }
+        }
         viewModelScope.launch {
             try {
                 _quran.value = withContext(Dispatchers.IO) {
@@ -56,7 +64,14 @@ class MushafViewModel(application: Application) : AndroidViewModel(application) 
     fun seekRecitation(fraction: Float) = audio.seekTo(fraction)
 
     fun clearRecitationCache() {
-        viewModelScope.launch { audio.clearCache() }
+        viewModelScope.launch {
+            audio.clearCache()
+            refreshDownloadedCount()
+        }
+    }
+
+    private fun refreshDownloadedCount() {
+        viewModelScope.launch { _downloadedCount.value = audio.countCachedFiles() }
     }
 
     override fun onCleared() {

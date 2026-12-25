@@ -127,6 +127,11 @@ class SurahAudioManager(
         _state.value = PlaybackState()
     }
 
+    /** Number of recitation MP3 files actually present in the cache directory. */
+    suspend fun countCachedFiles(): Int = withContext(Dispatchers.IO) {
+        cacheDir.listFiles { file -> file.isFile && file.name.endsWith(".mp3") && file.length() > 0 }?.size ?: 0
+    }
+
     suspend fun clearCache() {
         stop()
         withContext(Dispatchers.IO) { cacheDir.deleteRecursively() }

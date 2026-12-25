@@ -47,12 +47,12 @@ class PrayerViewModel(application: Application) : AndroidViewModel(application) 
     }
 
     fun saveLocation(latitude: String, longitude: String, timeZone: String) {
-        val parsedLatitude = latitude.trim().replace('٫', '.').toDoubleOrNull()
+        val parsedLatitude = normalizeCoordinate(latitude).toDoubleOrNull()
         if (parsedLatitude == null || !parsedLatitude.isFinite() || parsedLatitude !in -90.0..90.0) {
             _message.value = R.string.invalid_latitude
             return
         }
-        val parsedLongitude = longitude.trim().replace('٫', '.').toDoubleOrNull()
+        val parsedLongitude = normalizeCoordinate(longitude).toDoubleOrNull()
         if (parsedLongitude == null || !parsedLongitude.isFinite() || parsedLongitude !in -180.0..180.0) {
             _message.value = R.string.invalid_longitude
             return
