@@ -50,12 +50,17 @@ import androidx.navigation.compose.rememberNavController
 import androidx.navigation.navArgument
 import com.ilham.app.R
 import com.ilham.app.prayer.PrayerViewModel
+import com.ilham.app.adhkar.AdhkarViewModel
 import com.ilham.app.quran.MushafViewModel
+import com.ilham.app.ui.adhkar.AdhkarDetailScreen
+import com.ilham.app.ui.adhkar.AdhkarListScreen
 import com.ilham.app.ui.mushaf.MushafListScreen
 import com.ilham.app.ui.mushaf.MushafSurahScreen
 
 private const val QURAN_LIST_ROUTE = "quran/list"
 private const val QURAN_SURAH_ROUTE = "quran/surah/{surah}"
+private const val ADHKAR_LIST_ROUTE = "adhkar/list"
+private const val ADHKAR_ITEM_ROUTE = "adhkar/item/{id}"
 
 private enum class Section(val route: String, @StringRes val title: Int, val icon: ImageVector) {
     PRAYER("prayer", R.string.prayer_title, Icons.Outlined.AccessTime),
@@ -75,6 +80,7 @@ fun IlhamApp() {
     val snackbar = remember { SnackbarHostState() }
     val prayerViewModel: PrayerViewModel = viewModel()
     val mushafViewModel: MushafViewModel = viewModel()
+    val adhkarViewModel: AdhkarViewModel = viewModel()
 
     Scaffold(
         topBar = {
@@ -132,7 +138,22 @@ fun IlhamApp() {
                     )
                 }
             }
-            Section.entries.filter { it != Section.PRAYER && it != Section.QURAN }.forEach { section ->
+            navigation(startDestination = ADHKAR_LIST_ROUTE, route = Section.ADHKAR.route) {
+                composable(ADHKAR_LIST_ROUTE) {
+                    AdhkarListScreen(adhkarViewModel) { id -> navController.navigate("adhkar/item/$id") }
+                }
+                composable(
+                    ADHKAR_ITEM_ROUTE,
+                    arguments = listOf(navArgument("id") { type = NavType.StringType }),
+                ) { entry ->
+                    AdhkarDetailScreen(
+                        viewModel = adhkarViewModel,
+                        dhikrId = entry.arguments?.getString("id").orEmpty(),
+                        onBack = { navController.popBackStack() },
+                    )
+                }
+            }
+            Section.entries.filter { it != Section.PRAYER && it != Section.QURAN && it != Section.ADHKAR }.forEach { section ->
                 composable(section.route) { PlaceholderScreen(section.title, section.icon) }
             }
         }

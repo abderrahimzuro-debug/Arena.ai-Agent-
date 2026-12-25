@@ -88,4 +88,20 @@
     <string name="about_sources_title">الإسناد والترخيص</string>
     <string name="quran_attribution">نص القرآن الكريم: مشروع تنزيل Tanzil Project، النص العثماني الإصدار 1.1، بترخيص Creative Commons Attribution 3.0. https://tanzil.net</string>
     <string name="recitation_attribution">التلاوة: %1$s عبر cdn.islamic.network، للاستخدام الشخصي والتعليمي فقط.</string>
+    <string name="loading_adhkar">جارٍ تحميل الأذكار…</string>
+    <string name="adhkar_load_error">تعذّر تحميل الأذكار.</string>
+    <string name="adhkar_group_morning">أذكار الصباح</string>
+    <string name="adhkar_group_evening">أذكار المساء</string>
+    <string name="adhkar_group_day">أذكار اليوم</string>
+    <string name="adhkar_group_both">أذكار مكرّرة صباحًا ومساءً</string>
+    <string name="counter_progress">%1$d من %2$d</string>
+    <string name="counter_increment">+1</string>
+    <string name="counter_decrement">−1</string>
+    <string name="counter_reset">إعادة الضبط</string>
+    <string name="adhkar_counter_note">العدّاد يُحفظ على الجهاز لليوم الحالي، ويعود إلى الصفر مع بداية يوم جديد.</string>
+    <string name="adhkar_attribution">الأذكار: حصن المسلم، الباب 27 (أذكار الصباح والمساء)، عبر مشروع getmochi/fortress-of-the-muslim. استُبعدت أربعة أذكار ضعيفة السند.</string>
+    <string name="adhkar_extended_text">الصيغة المطوّلة</string>
+    <string name="adhkar_virtue">الفضل</string>
+    <string name="adhkar_grade">الدرجة: %1$s</string>
+    <string name="adhkar_sources">المراجع</string>
 </resources>
