@@ -104,4 +104,19 @@
     <string name="adhkar_virtue">الفضل</string>
     <string name="adhkar_grade">الدرجة: %1$s</string>
     <string name="adhkar_sources">المراجع</string>
+    <string name="loading_duas">جارٍ تحميل الأدعية…</string>
+    <string name="duas_load_error">تعذّر تحميل الأدعية.</string>
+    <string name="duas_segment_1">الحياة اليومية</string>
+    <string name="duas_segment_2">الصلاة</string>
+    <string name="duas_segment_3">الذكر</string>
+    <string name="duas_segment_4">أحوال الحياة</string>
+    <string name="duas_segment_5">الإيمان والآخرة</string>
+    <string name="duas_segment_6">مناسبات خاصة</string>
+    <string name="duas_segment_7">أدعية قرآنية</string>
+    <string name="duas_counts_segment">%1$d فئة · %2$d دعاء</string>
+    <string name="duas_counts_category">%1$d عنوان · %2$d دعاء</string>
+    <string name="duas_show_transliteration">إظهار النطق والترجمة والفائدة</string>
+    <string name="duas_hide_transliteration">إخفاء النطق والترجمة والفائدة</string>
+    <string name="dua_source">المصدر: %1$s</string>
+    <string name="duas_attribution">الأدعية: حصن المسلم — الأدعية والاستغفارات عبر sehalhussain/Hadith-Dua-assets (Hisnul Muslim). مرخص open-source.</string>
 </resources>
