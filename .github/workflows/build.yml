@@ -19,6 +19,7 @@ jobs:
       - uses: gradle/actions/setup-gradle@v6
       - name: Build debug APK (capture full logs)
         run: |
+          set +e
           set -o pipefail
           ./gradlew assembleDebug --stacktrace 2>&1 | tee gradle-output.log
           code=${PIPESTATUS[0]}
